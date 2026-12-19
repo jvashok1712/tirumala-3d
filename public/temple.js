@@ -7,7 +7,7 @@ let img,depth,faces=[],points=[]
 function prepare(){
 const light=new T.Vector3(-36,65,40).normalize()
 for(let key in groups){
-let [k,c]=key.split('_').map(Number),g=k===1?new T.SphereGeometry(.5,8,5):k===2?new T.CylinderGeometry(.5,.5,1,8):shapes[0]
+let [k,c]=key.split('_').map(Number),g=k===1?new T.SphereGeometry(.5,8,5):k===2?new T.CylinderGeometry(.5,.5,1,8):shapes[k]
 for(let m of groups[key]){
 let offset=points.length,p=g.attributes.position
 for(let i=0;i<p.count;i++)points.push(new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(m))
@@ -75,7 +75,7 @@ for(let [w,l,z] of [[50,66,0],[29,34,-9]]){
 wall(0,z-l/2,w,false)
 for(let s of [-1,1]){
 wall(s*w/2,z,l,true)
-wall(s*(w+4)/4,z+l/2,(w-4)/2,false)}}
+if(w!==50)wall(s*(w+4)/4,z+l/2,(w-4)/2,false)}}
 function hall(x,z,w,d,h){
 b(x,.36,z,w,.72,d)
 for(let i of [-1,1])for(let j=-d/2+1;j<=d/2;j+=2){
@@ -104,7 +104,121 @@ for(let i=0;i<n;i++)tier(z,4+i*1.8,w-i*.95,5-i*.52,1.8,white,0xdacdbc)
 let y=4+n*1.8
 b(0,y+.38,z,w-n*.95+1.6,2,3,white,1)
 for(let j=-3;j<=3;j++)crown(j*.88,y+1.24,z,.84)}
-gate(33,5,11);gate(8,3,9)
+// East elevation. Dimensions inferred from the frontal and oblique views.
+function mahaDwaram(){
+ const ivory=0xfafaff,pearl=0xe2e3e9,shade=0xa5a9b6,ink=0x212333,
+ bronze=0x564136,blue=0x365677,brass=0xd59632,linen=0xfffcf6
+ const disk=shapes.push(new T.CylinderGeometry(.5,.5,1,32).rotateX(Math.PI/2))-1
+ const barrel=shapes.push(new T.CylinderGeometry(.5,.5,1,24).rotateZ(Math.PI/2))-1
+ const taper=shapes.push(new T.CylinderGeometry(.25,.5,1,8))-1
+ function relief(x,y,z,h){
+   b(x,y-.16*h,z,.35*h,.55*h,.32*h,pearl,taper)
+   b(x,y+.1*h,z,.35*h,.32*h,.29*h,ivory,1)
+   b(x,y+.32*h,z,.2*h,.23*h,.21*h,ivory,1)
+   b(x,y+.48*h,z,.17*h,.16*h,.16*h,pearl,taper)
+   for(let s of [-1,1])b(x+s*.19*h,y+.02*h,z,.09*h,.37*h,.13*h,ivory,1)
+ }
+ // The five central openings have dark recessed interiors.
+ for(let i=0;i<5;i++){
+   let w=9.2-i*1.12,d=4.8-i*.56,y=4+i*1.96
+   b(0,y+.9,33,.46,1.8,.06,ink)
+   for(let s of [-1,1]){
+     for(let a of [-1,1]){
+       b(a*.35,y+.91,33+s*(d/2+.17),.12,1.08,.35,ivory)
+       b(a*.35,y+1.36,33+s*(d/2+.18),.21,.14,.42,pearl)
+     }
+     for(let k=-9;k<=9;k++)b(k*w/19,y+.2,33+s*(d/2+.19),.095,.17,.14,ivory)
+     b(s*(w+.46)/4,y+.9,33,(w-.46)/2,1.8,d,pearl)
+     for(let side of [false,true]){
+       let span=side?d:w,depth=(side?w:d)/2
+       function part(x,h,p,width,height,len,c,k=0){
+         if(side)b(s*(depth+p),y+h,33+x,len,height,width,c,k)
+         else b(x,y+h,33+s*(depth+p),width,height,len,c,k)
+       }
+       for(let j=-2;j<=2;j++){
+         let x=j*span*.195,u=span*.185
+         if(j||side)part(x,.88,.04,u*.8,1.15,.16,shade)
+         for(let a of [-1,1]){
+           part(x+a*u*.42,.88,.14,.115,1.1,.23,ivory)
+           part(x+a*u*.42,1.33,.16,.21,.18,.31,pearl)
+         }
+         part(x,1.49,.19,u,.15,.47,ivory)
+         part(x,1.65,.2,u*.75,.35,.42,pearl,1)
+         part(x,1.83,.2,.14,.2,.18,ivory,1)
+         if(!side&&j)relief(x,y+.88,33+s*(depth+.21),1.02)
+         if(side)part(x,.87,.18,u*.45,.85,.36,ivory,1)
+       }
+       for(let j=-1;j<=1;j++)part(j*span*.31,.24,.14,span*.26,.17,.32,pearl)
+     }
+   }
+   for(let [h,v,t,c] of [[.07,.42,.14,ivory],[.34,.24,.1,ivory],[1.45,.42,.09,pearl],[1.86,.46,.12,ivory],[1.97,.15,.12,shade]])
+     b(0,y+h,33,w+v,t,d+v,c)
+ }
+ b(0,14.13,33,4.35,1.38,2.14,ivory,barrel)
+ for(let j=-3;j<=3;j++){
+   b(j*.48,14.28,33,.09,1.24,2.19,pearl,barrel)
+   crown(j*.48,14.88,33,.82)
+ }
+ for(let s of [-1,1]){
+   b(2.12*s,14.28,33,.28,1.6,2.35,pearl,barrel)
+   for(let a of [-1,1]){
+     b(2.17*s,14.79,33+a*.82,.32,1.17,.53,ivory,1)
+     b(2.04*s,15.22,33+a*.83,.53,.28,.32,ivory,1)
+   }
+   b(0,14.12,33+s*1.1,.92,.92,.13,pearl,disk)
+   relief(0,14.08,33+s*1.2,.72)
+   b(s*3.4,2,33,2.8,4,5,bronze)
+   // Sandstone courses, cornice, blue shrine recesses and covered railing.
+   b(s*15,3.27,33,20.5,6.54,1.15,0x977556)
+   for(let row=0;row<6;row++)for(let j=0;j<17;j++)
+     b(s*(5.4+1.2*j),3.77+row*.42,33.61,1.183,.405,.1,[0xbf996d,0xb69169,0xc4a17b][(row+j*2)%3])
+   for(let [y,h,w,c] of [[6.25,.2,1.45,shade],[6.55,.46,1.6,ivory],[6.86,.16,1.75,pearl],[3.19,.24,2,ivory],[2.9,.19,3,blue]])
+     b(s*15,y,33,20.6,h,w,c)
+   for(let j=0;j<7;j++){
+     let x=s*(6.25+j*2.96)
+     for(let [w,z,c] of [[1.42,33.79,pearl],[1.13,33.89,blue]]){
+       b(x,3.7,z,w,.86,.15,c)
+       b(x,4.12,z,w,w,.15,c,disk)
+     }
+     b(x,4.86,33.8,.32,.38,.27,ivory,1)
+     relief(x,3.88,34.04,.91)
+     for(let a of [-1,1])b(x+a*.99,3.52,33.87,.37,.54,.4,ivory,taper)
+   }
+   for(let j=0;j<83;j++)b(s*(4.9+j*.245),1.36,34.36,j%8?.036:.105,2.72,.05,shade)
+   for(let y of [.32,1.6,2.58])b(s*15,y,34.37,20.4,.064,.08,shade)
+   b(s*4.86,1.95,36.8,.11,3.9,.11,bronze)
+ }
+ b(0,4,36.15,10.3,.18,2.42,linen)
+ for(let [y,h,c] of [[3.98,.18,0xa82638],[3.62,.56,linen],[3.31,.07,brass]])b(0,y,37.36,10.27,h,.12,c)
+ for(let j=-8;j<=8;j++)b(j*.6,3.54,37.39,.68,.56,.14,linen,1)
+ // Forecourt bell pavilion and Vaishnava namam.
+ const x=1.82
+ for(let a of [-1,1])for(let q of [38,39.7]){
+   b(x+a,4,q,.21,8,.21,bronze)
+   for(let y of [.4,3.2,6.35,7.58])b(x+a,y,q,.36,.18,.36,dark)
+ }
+ b(x,6.5,39.6,2.4,.14,.16,bronze)
+ b(x,6.22,39.6,.35,.43,.35,dark,taper)
+ b(x,7.9,38.85,3.16,.34,2.95,bronze)
+ for(let j=0;j<3;j++)b(x,8.18+j*.27,38.85,2.55-j*.44,.28,2.32-j*.44,j===0?stone:pearl)
+ b(x,8.98,38.85,1.36,.85,1.25,ivory,1)
+ crown(x,9.5,38.85,.67)
+ b(x,4.9,39.88,2,2,.1,pearl)
+ for(let [r,z,c] of [[1.99,39.97,bronze],[1.83,40.04,brass],[1.08,40.1,0x7e2425],[.89,40.16,ink]])b(x,4.9,z,r,r,.08,c,disk)
+ for(let a of [-1,1])b(x+a*.209,4.93,40.23,.111,.52,.08,ivory)
+ b(x,4.69,40.23,.49,.11,.08,ivory)
+ b(x,4.98,40.23,.081,.37,.08,red)
+ for(let s of [-1,1]){
+   let t=s*5.74
+   b(t,1.99,39,.95,3.98,.98,blue)
+   for(let a of [-1,1])b(t+a*.45,2,39.5,.07,4,.08,brass)
+   b(t,4,39,1.55,.2,1.55,brass)
+   b(t,4.29,39,1.22,.68,1.22,gold,1)
+   crown(t,4.69,39,.61)
+ }
+}
+mahaDwaram()
+gate(8,3,9)
 b(0,3,-15,12,6,12)
 for(let i=0;i<2;i++)tier(-15,6+3*i,11-i*2,11-i*2,3,gold,0xc5780d)
 b(0,12,-15,7.5,1,7.5,gold,2)
@@ -142,18 +256,18 @@ let cx=0
 function resize(){C.aspect=innerWidth/innerHeight;R.setSize(innerWidth,innerHeight);draw()}
 const views=[
  ['Complex',0,0,2,-.66,.75,142],
- ['Maha Dwaram',0,33,7,.18,.2,38],
+ ['Maha Dwaram',0,34,7.7,0,.035,35],
  ['Vendi Vakili',0,8,5,.32,.32,30],
  ['Ananda Nilayam',0,-15,9,.63,.38,38],
  ['Above',0,0,0,0,1.569,161],
- ['Walk',0,41],['Courtyard',0,23],['Inner court',0,5]]
+ ['Walk',0,41],['Courtyard',0,23],['Inner court',0,5],['Side view',0,34,7.6,.72,.09,34],['Crown',0,33,12.7,-.28,.17,15]]
 function selectView(i){
  let [label,x,q,h,a,p,d]=views[i]
  walk=!d
  document.body.classList.toggle('walking',walk)
  document.querySelectorAll('nav button').forEach((el,j)=>el.classList.toggle('on',i===j))
  if(walk){eye.set(x,1.7,q);facing=0;look=i===5?.48:.08}
- else{cx=x;z=q;y=h;yaw=a;pitch=p;r=Math.min(480,d*Math.max(1,1.05/C.aspect))}
+ else{cx=x;z=q;y=h;yaw=a;pitch=p;r=Math.min(480,d*Math.max(1,(i===1?.72:1.05)/C.aspect))}
  draw()
 }
 views.forEach(([label],i)=>{
@@ -163,6 +277,7 @@ views.forEach(([label],i)=>{
 function move(f,s){
  let x=eye.x+Math.sin(facing)*f+Math.cos(facing)*s,q=eye.z-Math.cos(facing)*f+Math.sin(facing)*s
  let u=Math.abs(x)
+ if(Math.abs(Math.abs(x-1.82)-1)<.36&&q>=37.7&&q<=40||Math.abs(u-5.74)<.72&&Math.abs(q-39)<.8)return
  if(u>30||Math.abs(q)>41)return
  for(let [w,n,t] of [[25,-33,33],[14.5,-26,8]]){
  if(Math.abs(u-w)<.82&&q>=n&&q<=t||u<w+.6&&(Math.abs(q-n)<.82||Math.abs(q-t)<.82&&u>1.6))return
@@ -180,7 +295,7 @@ for(let [key,label] of [['a','←'],['w','↑'],['s','↓'],['d','→']]){
  document.querySelector('aside').append(btn)
 }
 let pts=new Map(),dist=()=>{let [a,b]=pts.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
-function zoom(f){if(walk)return move(Math.sign(1-f),0);r=Math.min(480,Math.max(13,r*f));draw()}
+function zoom(f){if(walk)return move(Math.sign(1-f),0);r=Math.min(480,Math.max(7,r*f));draw()}
 canvas.onwheel=e=>zoom(Math.exp(e.deltaY*.001))
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)}
 canvas.onlostpointercapture=e=>pts.delete(e.pointerId)
@@ -194,4 +309,4 @@ canvas.onpointermove=e=>{
  draw()
 }
 onresize=resize;resizeInit()
-function resizeInit(){C.aspect=innerWidth/innerHeight;R.setSize(innerWidth,innerHeight);selectView(0)}
+function resizeInit(){C.aspect=innerWidth/innerHeight;R.setSize(innerWidth,innerHeight);selectView(1)}
