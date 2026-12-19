@@ -120,7 +120,7 @@ function mahaDwaram(){
  }
  // The five central openings have dark recessed interiors.
  for(let i=0;i<5;i++){
-   let w=9.2-i*1.12,d=4.8-i*.56,y=4+i*1.96
+   let w=9.2-i*1.14,d=4.8-i*.56,y=4+i*1.96
    b(0,y+.9,33,.46,1.8,.06,ink)
    for(let s of [-1,1]){
      for(let a of [-1,1]){
@@ -137,7 +137,7 @@ function mahaDwaram(){
        }
        for(let j=-2;j<=2;j++){
          let x=j*span*.195,u=span*.185
-         if(j||side)part(x,.88,.04,u*.8,1.15,.16,shade)
+         if(j||side)part(x,.88,.04,u*.8,1.15,.16,0xc5c7d1)
          for(let a of [-1,1]){
            part(x+a*u*.42,.88,.14,.115,1.1,.23,ivory)
            part(x+a*u*.42,1.33,.16,.21,.18,.31,pearl)
@@ -145,7 +145,20 @@ function mahaDwaram(){
          part(x,1.49,.19,u,.15,.47,ivory)
          part(x,1.65,.2,u*.75,.35,.42,pearl,1)
          part(x,1.83,.2,.14,.2,.18,ivory,1)
-         if(!side&&j)relief(x,y+.88,33+s*(depth+.21),1.02)
+         if(!side&&j){
+           const front=33+s*(depth+.21)
+           relief(x,y+.88,front,1.02)
+           // Paired pilasters, lotus bases and projecting niche pediments.
+           for(let sign of [-1,1]){
+             let edge=x+sign*u*.32
+             part(edge,.85,.24,.064,.88,.15,pearl)
+             part(edge,1.23,.26,.16,.12,.22,ivory)
+             part(edge,.47,.26,.14,.10,.23,ivory)
+             part(x+sign*u*.23,1.55,.34,.16,.22,.14,pearl,1)
+           }
+           part(x,.42,.22,u*.65,.09,.29,ivory)
+           part(x,1.61,.38,.21,.21,.09,ivory,disk)
+         }
          if(side)part(x,.87,.18,u*.45,.85,.36,ivory,1)
        }
        for(let j=-1;j<=1;j++)part(j*span*.31,.24,.14,span*.26,.17,.32,pearl)
@@ -191,11 +204,46 @@ function mahaDwaram(){
  b(0,4,36.15,10.3,.18,2.42,linen)
  for(let [y,h,c] of [[3.98,.18,0xa82638],[3.62,.56,linen],[3.31,.07,brass]])b(0,y,37.36,10.27,h,.12,c)
  for(let j=-8;j<=8;j++)b(j*.6,3.54,37.39,.68,.56,.14,linen,1)
+ // Covered passage and the raised blue panel across the forecourt.
+ b(0,3.22,35.51,9.6,.14,3.6,ink)
+ for(let side of [-1,1]){
+   b(side*3.39,1.58,35.57,2.78,3.15,.14,ink)
+   for(let j=0;j<7;j++)b(side*(2.18+j*.39),1.53,35.67,.055,3,.1,bronze)
+ }
+ b(0,.99,40.62,11.54,1.96,.31,0x16547b)
+ b(0,.32,40.81,11.54,.6,.12,0x1c3945)
+ for(let j=-2;j<=2;j++){
+   let x=j*1.88,h=j===0?1.52:.9
+   b(x,.92,40.82,h,h,.08,brass,disk)
+   b(x,.92,40.88,h*.83,h*.83,.06,0x8c3627,disk)
+   for(let k=0;k<12;k++){
+     let a=k*Math.PI/6
+     b(x+.31*h*Math.cos(a),.92+.31*h*Math.sin(a),40.94,.13*h,.13*h,.06,gold,disk)
+   }
+   b(x,.92,40.96,.38*h,.38*h,.08,brass,disk)
+ }
+ for(let h of [.14,1.98,2.15,3])b(0,h,41,11.66,.062,.085,shade)
+ for(let j=-32;j<=32;j++)b(j*.18,2.54,41,j%8?.028:.068,.94,.04,shade)
+ for(let a of [-1,1]){
+   b(a*6.18,2.85,39.54,.71,.65,.05,brass)
+   b(a*6.18,2.85,39.59,.56,.51,.05,ink)
+   b(a*6.18,2.85,39.63,.35,.32,.05,trim)
+ }
+ // Entrance paving, with the pale crossing bands visible in the reference.
+ b(0,-.21,64,61,.4,43,0xaa8270)
+ for(let j=0;j<22;j++)b(0,.002,43+j*2,61,.01,.03,0x816456)
+ for(let j=-15;j<=15;j++)b(j*2,.003,64,.03,.01,43,0x816456)
+ for(let a of [-1,1])b(a*6.1,.016,64,1.25,.02,43,trim)
+ b(0,.018,61,61,.02,1.5,trim)
  // Forecourt bell pavilion and Vaishnava namam.
- const x=1.82
+ const x=1.24
  for(let a of [-1,1])for(let q of [38,39.7]){
    b(x+a,4,q,.21,8,.21,bronze)
    for(let y of [.4,3.2,6.35,7.58])b(x+a,y,q,.36,.18,.36,dark)
+ }
+ for(let j=0;j<32;j++){
+   let a=j*Math.PI/16
+   b(x+.72*Math.cos(a),4.9+.72*Math.sin(a),40.112,.085,.085,.035,bronze,disk)
  }
  b(x,6.5,39.6,2.4,.14,.16,bronze)
  b(x,6.22,39.6,.35,.43,.35,dark,taper)
@@ -209,7 +257,7 @@ function mahaDwaram(){
  b(x,4.69,40.23,.49,.11,.08,ivory)
  b(x,4.98,40.23,.081,.37,.08,red)
  for(let s of [-1,1]){
-   let t=s*5.74
+   let t=s*6.18
    b(t,1.99,39,.95,3.98,.98,blue)
    for(let a of [-1,1])b(t+a*.45,2,39.5,.07,4,.08,brass)
    b(t,4,39,1.55,.2,1.55,brass)
@@ -256,18 +304,22 @@ let cx=0
 function resize(){C.aspect=innerWidth/innerHeight;R.setSize(innerWidth,innerHeight);draw()}
 const views=[
  ['Complex',0,0,2,-.66,.75,142],
- ['Maha Dwaram',0,34,7.7,0,.035,35],
+ ['Maha Dwaram',0,34,7.45,0,.046,36],
  ['Vendi Vakili',0,8,5,.32,.32,30],
  ['Ananda Nilayam',0,-15,9,.63,.38,38],
  ['Above',0,0,0,0,1.569,161],
- ['Walk',0,41],['Courtyard',0,23],['Inner court',0,5],['Side view',0,34,7.6,.72,.09,34],['Crown',0,33,12.7,-.28,.17,15]]
+ ['Walk',-.6,38],['Courtyard',0,23],['Inner court',0,5],['Side view',0,34,7.6,.72,.09,34],['Crown',0,33,12.7,-.28,.17,15]]
 function selectView(i){
  let [label,x,q,h,a,p,d]=views[i]
  walk=!d
  document.body.classList.toggle('walking',walk)
  document.querySelectorAll('nav button').forEach((el,j)=>el.classList.toggle('on',i===j))
  if(walk){eye.set(x,1.7,q);facing=0;look=i===5?.48:.08}
- else{cx=x;z=q;y=h;yaw=a;pitch=p;r=Math.min(480,d*Math.max(1,(i===1?.72:1.05)/C.aspect))}
+ else{cx=x;z=q;y=h;yaw=a;pitch=p;r=Math.min(480,d*Math.max(1,1.05/C.aspect))
+   if(i===1 && C.aspect<.9){
+     // Match the elevated, long-distance portrait viewpoint.
+     y=5.93; pitch=.084; r=41/C.aspect
+   }}
  draw()
 }
 views.forEach(([label],i)=>{
@@ -277,8 +329,8 @@ views.forEach(([label],i)=>{
 function move(f,s){
  let x=eye.x+Math.sin(facing)*f+Math.cos(facing)*s,q=eye.z-Math.cos(facing)*f+Math.sin(facing)*s
  let u=Math.abs(x)
- if(Math.abs(Math.abs(x-1.82)-1)<.36&&q>=37.7&&q<=40||Math.abs(u-5.74)<.72&&Math.abs(q-39)<.8)return
- if(u>30||Math.abs(q)>41)return
+ if(Math.abs(Math.abs(x-1.24)-1)<.36&&q>=37.7&&q<=40||Math.abs(u-6.18)<.72&&Math.abs(q-39)<.8)return
+ if(u>30||q< -41||q>66||q>=40.35&&q<=41.55&&u<6.1)return
  for(let [w,n,t] of [[25,-33,33],[14.5,-26,8]]){
  if(Math.abs(u-w)<.82&&q>=n&&q<=t||u<w+.6&&(Math.abs(q-n)<.82||Math.abs(q-t)<.82&&u>1.6))return
  }
