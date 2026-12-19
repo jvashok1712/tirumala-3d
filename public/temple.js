@@ -117,41 +117,6 @@ b(-3,1,17,2,2,2);b(-3,7,17,.38,14,.38,gold,2)
 for(let j=0;j<5;j++)b(-3,13-j*.5,17,.62,.15,.62,gold,2)
 crown(-3,14,17,1)
 // North is negative X, east is positive Z.
-b(0,-2.4,0,280,1,280,0x91a478)
-for(let s of [-1,1]){
- b(41*s,-.75,0,20,1.3,113,0xc4b4a1)
- b(0,-.75,50*s,62,1.3,15,0xc4b4a1)
- for(let i=-4;i<=4;i++){
-  let x=i*10
-  if(i) b(x,2.2,-64,9,8,12,i%2?white:trim)
-  if(Math.abs(i)>1)b(x,2.2,66,9,8,15,trim)
-  b(60,2.2,x,14,8,9,white)
- }
-}
-b(0,-.75,77,26,1.3,40,stone)
-for(let i=0;i<8;i++)for(let s of [-1,1]){
- b(10*s,2,41+i*6,.25,4,.25,dark,2)
- b(10*s,4,41+i*6,.8,.8,.8,white,1)
-}
-// Stepped tank and central pavilion
-b(-76,-1.45,32,50,.8,52,0x338d99)
-for(let s of [-1,1])for(let j=0;j<6;j++){
- b(-76+s*(25-j),-.25-.16*j,32,1,.32,52-2*j,stone)
- b(-76,-.25-.16*j,32+s*(26-j),50-2*j,.32,1,trim)
-}
-b(-76,-.6,32,7,1.6,7,stone)
-hall(-76,32,7,7,4)
-b(-76,5,32,5,.8,5,trim)
-b(-76,5.75,32,3,1.5,3,white,1)
-crown(-76,6.8,32,1)
-for(let i=0;i<35;i++){
- let a=i*6.283/35
- b(181*Math.cos(a),-10,181*Math.sin(a),100,55+30*Math.sin(i*9),95,i%2?0x647e53:0x536f55,1)
-}
-for(let i=0;i<60;i++){
- let a=i*6.283/60,x=115*Math.cos(a),z=115*Math.sin(a)
- b(x,1,z,1,6,1,dark,2);b(x,5,z,7,8+i%5,7,0x456646,1)
-}
 for(let s of [-1,1])for(let i=-2;i<=2;i++){
  b(s*7,1.7,14+i*2,.7,3.4,.7,stone)
  b(s*7,3.5,14+i*2,1.2,.4,1.2,trim)
@@ -176,18 +141,18 @@ function draw(){
 let cx=0
 function resize(){C.aspect=innerWidth/innerHeight;R.setSize(innerWidth,innerHeight);draw()}
 const views=[
- ['Complex',-23,0,6,-.72,.83,200],
+ ['Complex',0,0,2,-.66,.75,142],
  ['Maha Dwaram',0,33,7,.18,.2,38],
  ['Vendi Vakili',0,8,5,.32,.32,30],
  ['Ananda Nilayam',0,-15,9,.63,.38,38],
- ['Pushkarini',-76,32,2,.55,.64,97],
- ['Walk',0,54],['Courtyard',0,23],['Inner court',0,5],['Tank steps',-49,32]]
+ ['Above',0,0,0,0,1.569,161],
+ ['Walk',0,41],['Courtyard',0,23],['Inner court',0,5]]
 function selectView(i){
  let [label,x,q,h,a,p,d]=views[i]
  walk=!d
  document.body.classList.toggle('walking',walk)
  document.querySelectorAll('nav button').forEach((el,j)=>el.classList.toggle('on',i===j))
- if(walk){eye.set(x,1.7,q);facing=i===8?-Math.PI/2:0;look=i===5?.19:.08}
+ if(walk){eye.set(x,1.7,q);facing=0;look=i===5?.48:.08}
  else{cx=x;z=q;y=h;yaw=a;pitch=p;r=Math.min(480,d*Math.max(1,1.05/C.aspect))}
  draw()
 }
@@ -198,7 +163,7 @@ views.forEach(([label],i)=>{
 function move(f,s){
  let x=eye.x+Math.sin(facing)*f+Math.cos(facing)*s,q=eye.z-Math.cos(facing)*f+Math.sin(facing)*s
  let u=Math.abs(x)
- if(u>110||Math.abs(q)>96||x< -51&&x> -102&&q>5&&q<59)return
+ if(u>30||Math.abs(q)>41)return
  for(let [w,n,t] of [[25,-33,33],[14.5,-26,8]]){
  if(Math.abs(u-w)<.82&&q>=n&&q<=t||u<w+.6&&(Math.abs(q-n)<.82||Math.abs(q-t)<.82&&u>1.6))return
  }
